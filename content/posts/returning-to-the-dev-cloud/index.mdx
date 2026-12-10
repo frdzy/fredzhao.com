@@ -1,0 +1,111 @@
+---
+title: "Returning to the dev cloud: losing control while gaining altitude in 2026"
+date: 2026-12-10
+---
+
+{/* Notation: TODO(Fred) = write in your own voice. Everything outside a TODO is
+organized from your notes and the "Solo dev environment: options comparison" doc.
+Delete these comments before publishing. */}
+
+## Lede: the Sonoma website
+
+TODO(Fred): Tell the story in your own words. Facts I have from you, nothing more:
+
+- Earlier this year, in Sonoma, preparing for the wedding.
+- You used Replit to build the guest website.
+- You ceded full control to it.
+- Candidate thesis line: "losing control while gaining altitude."
+
+TODO(Fred): What did you hand over, and what did you still check?
+
+## The full circle (a): back to remote dev
+
+Facts from you:
+
+- 2012 to 2022: software engineer (SWE). The first 8 years: ssh (Secure Shell, remote
+  login) into dev servers. Then local dev.
+- Engineering manager until 2025.
+- 2026: back to SWE, while still managing agent threads.
+
+TODO(Fred): Why did local dev win the first time? What did the laptop give you?
+
+TODO(Fred): Why a cloud agent is not a gimmick. Your framing: some engineers see it as
+counterintuitive next to buying a more expensive MacBook Pro. From the options doc, the
+concrete difference: cloud machines keep working while you are offline. A laptop is
+offline when it sleeps.
+
+## The altitude shift (b): what agents automate away
+
+From the options doc: automation now covers the supervision of agents. Orchestrators and
+personal agents plan, assign and check work that a human used to supervise by hand. The
+human reviews decisions and proof (videos, screenshots, risk summaries).
+
+TODO(Fred): What did you do by hand in 2022 that you no longer do? Which layer surprised
+you most?
+
+## Choosing a personal dev setup
+
+Cost gate: total under $200/month, including the Claude plan (Pro $20, Max $100, Ultra
+$200). One-time hardware counts when spread over 6 months. Options that pass are ranked on
+five factors, in priority order:
+
+1. **Flexibility.** Laptop for focused work, cloud when on the road. Work continues while
+   offline (for example, in RV dead zones).
+2. **Environment parity.** One environment spec (such as devcontainer.json) runs on the
+   laptop and in the cloud.
+3. **Agentic ownership.** The agent drives the browser. Includes sandbox isolation and
+   token cost.
+4. **Vendor lock-in.** Where code, product data and credentials live.
+5. **Apple builds while remote.** Mac compute only when needed, not a Mac that runs all the
+   time.
+
+Four stacks pass the gate. Costs are estimates from the options doc, and they exclude
+hosting and the Apple Developer Program ($99/year).
+
+| | A: Claude everywhere | B1: Claude local + Devin | B2: Claude local + Cursor | C: Devcontainer first |
+| --- | --- | --- | --- | --- |
+| Laptop | Claude Code | Claude Code | Claude Code | devcontainer (Apple container or OrbStack) |
+| Cloud | Claude Code on the web | Devin | Cursor cloud agents | GitHub Codespaces + Copilot coding agent |
+| Estimated cost | $20 (Pro) to $100 (Max) / month | $40 / month | $40 / month plus agent tokens | $30 / month |
+| 1. Flexibility | Strong | Strong | Strong | Medium |
+| 2. Environment parity | Medium | Medium | Medium | Strong |
+| 3. Agentic ownership | Strong local, weak in cloud | Strong | Strong | Medium |
+| 4. Vendor lock-in | Low | Low | Low | Low for the spec, medium for GitHub |
+| 5. Apple builds while remote | Xcode Cloud | Strong | Xcode Cloud | GitHub macOS runner |
+
+The options doc ranks **B1** first. It ties B2 on factors 1 to 4 and is the only stack that
+covers factor 5. Option C is best on factor 2.
+
+TODO(Fred): Which option do you actually use today, and does it match the doc's ranking?
+What surprised you when you compared them?
+
+### Honorable mentions
+
+**Remote Control (RC).** A Claude Code session on your laptop that you steer remotely. Why
+it fell out, per the doc: the laptop must stay awake. It stays as an add-on to local work.
+
+TODO(Fred): The coffee-walk story. Your note: RC was fast to connect while you were still
+employed, and you checked in on your dev environment on a walk with coworkers.
+
+**Mac mini at home.** Why it fell out, per the doc: a base M6 is $899, about $150/month
+over 6 months. With Claude Max the total is $250/month, which fails the gate. It is also
+offline in dead zones.
+
+TODO(Fred): Anything about why you considered it in the first place?
+
+## What keeps agent work continuous
+
+Practices from your recent sessions. I have the names but not your examples.
+
+- A checked-in handoff file, which AGENTS.md tells each new session to check so it can
+  resume work.
+- Squash-commit landing, one commit per feature.
+- CI (continuous integration) as the independent gate before merge. The options doc's
+  reason: an agent's own tests grade its own work.
+
+TODO(Fred): One concrete example of a handoff that worked, or failed.
+
+## Close
+
+TODO(Fred): Return to the thesis. What did you give up, what did you gain, and what do you
+still keep in your own hands?
