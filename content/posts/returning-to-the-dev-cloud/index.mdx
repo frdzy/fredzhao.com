@@ -93,6 +93,24 @@ offline in dead zones.
 
 TODO(Fred): Anything about why you considered it in the first place?
 
+## Where agent memory and configuration live
+
+Your idea: agent memory, instructions and plugins need no new category of state. They fit
+into the existing ones (code, product data, credentials) that the options doc already
+tracks.
+
+- **Project-level memory** (AGENTS.md, CLAUDE.md) is code. It is checked into the repo.
+- **User-level memory** usually lives inside one vendor's tool. That creates lock-in. This
+  ties to factor 4 (vendor lock-in) above.
+- **Connectors** are dev-toolchain configuration, like dotfiles or API keys.
+- Treat user-level memory the same way: define it with the dev container. Handle any
+  access it needs as credentials. The options doc says credentials need the strictest
+  access rules and the fewest copies, so short-lived credentials are preferred over copied
+  secrets.
+
+TODO(Fred): Where does this show up in your own setup? Which memory or plugin config would
+be hardest to move to another vendor today?
+
 ## What keeps agent work continuous
 
 Practices from your recent sessions. I have the names but not your examples.
